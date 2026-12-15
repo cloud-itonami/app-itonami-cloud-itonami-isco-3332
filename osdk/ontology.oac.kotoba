@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-3332
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.eventplanningisco3332.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-3332")
+  (:iri-base "https://itonami.cloud/ns/event-planning-isco-3332#")
+
+  (class :event-planning-isco-3332/EventPlanningSession
+    (:extends [:kotoba/Resource])
+    (:implements [:event-planning-isco-3332/DomainGovernedArtifact])
+    (:primary-key :event-planning-isco-3332/sessionId)
+    (:required [:event-planning-isco-3332/sessionId :event-planning-isco-3332/eventName :event-planning-isco-3332/currentPhase :event-planning-isco-3332/isCommitted])
+    (:invariant "The actor must always follow the state-graph transition order; no phase may be skipped.")
+    (:meaning "State-graph orchestrator implementing the itonami actor pattern (ADR-2607011000) with phases: intake, advise, govern, decide, commit, reques"))
+
+  (class :event-planning-isco-3332/VenueSetupTask
+    (:extends [:kotoba/Resource])
+    (:implements [:event-planning-isco-3332/DomainGovernedArtifact])
+    (:primary-key :event-planning-isco-3332/taskId)
+    (:required [:event-planning-isco-3332/taskId :event-planning-isco-3332/venueName :event-planning-isco-3332/materialCount :event-planning-isco-3332/isCompleted :event-planning-isco-3332/estimatedDurationMinutes :event-planning-isco-3332/sessionId])
+    (:invariant "Hard invariants are always enforced and never overridable; violations must trigger hold or escalate.")
+    (:meaning "Independent governance gate that enforces hard invariants and decides whether a session proceeds, escalates, or holds."))
+
+  (class :event-planning-isco-3332/GovernorDecision
+    (:extends [:kotoba/Resource])
+    (:implements [:event-planning-isco-3332/DomainGovernedArtifact])
+    (:primary-key :event-planning-isco-3332/decisionId)
+    (:required [:event-planning-isco-3332/decisionId :event-planning-isco-3332/decisionOutcome :event-planning-isco-3332/invariantViolations :event-planning-isco-3332/requiresApproval :event-planning-isco-3332/decidedAt :event-planning-isco-3332/sessionId])
+    (:invariant "Advisor recommendations must be generated before the govern phase begins.")
+    (:meaning "Advisory node in the state graph that produces recommendations during the advise phase."))
+
+  (class :event-planning-isco-3332/EventAdvisorRecommendation
+    (:extends [:kotoba/Resource])
+    (:implements [:event-planning-isco-3332/DomainGovernedArtifact])
+    (:primary-key :event-planning-isco-3332/recommendationId)
+    (:required [:event-planning-isco-3332/recommendationId :event-planning-isco-3332/adviceCategory :event-planning-isco-3332/confidenceScore :event-planning-isco-3332/isActionable :event-planning-isco-3332/generatedAt :event-planning-isco-3332/sessionId])
+    (:invariant "A probe exit code of 2 means measurement failure and must block task execution.")
+    (:meaning "Measurement probe that runs physics.edn via kotoba.robotics.process to validate physical feasibility."))
+
+  (class :event-planning-isco-3332/PhysicalAiMeasurement
+    (:extends [:kotoba/Resource])
+    (:implements [:event-planning-isco-3332/DomainGovernedArtifact])
+    (:primary-key :event-planning-isco-3332/measurementId)
+    (:required [:event-planning-isco-3332/measurementId :event-planning-isco-3332/probeResult :event-planning-isco-3332/sensorReading :event-planning-isco-3332/isWithinTolerance :event-planning-isco-3332/measuredAt :event-planning-isco-3332/taskId])
+    (:invariant "Once written, ledger entries are immutable and cannot be modified or deleted.")
+    (:meaning "Immutable append-only record store ensuring data sovereignty for the independent practice."))
+
+  (class :event-planning-isco-3332/PracticeRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:event-planning-isco-3332/DomainGovernedArtifact])
+    (:primary-key :event-planning-isco-3332/recordId)
+    (:required [:event-planning-isco-3332/recordId :event-planning-isco-3332/recordType :event-planning-isco-3332/isPublicOss :event-planning-isco-3332/retentionDays :event-planning-isco-3332/archivedAt :event-planning-isco-3332/decisionId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An independent planning record owned by the event-planning practice, ensuring data sovereignty instead of renting a closed SaaS."))
+
+  (relation :event-planning-isco-3332/sessionContainsTask
+    (:from :event-planning-isco-3332/EventPlanningSession)
+    (:to :event-planning-isco-3332/VenueSetupTask)
+    (:foreign-key :event-planning-isco-3332/sessionId))
+
+  (relation :event-planning-isco-3332/sessionGovernedByDecision
+    (:from :event-planning-isco-3332/EventPlanningSession)
+    (:to :event-planning-isco-3332/GovernorDecision)
+    (:foreign-key :event-planning-isco-3332/sessionId))
+
+  (relation :event-planning-isco-3332/sessionAdvisedByRecommendation
+    (:from :event-planning-isco-3332/EventPlanningSession)
+    (:to :event-planning-isco-3332/EventAdvisorRecommendation)
+    (:foreign-key :event-planning-isco-3332/sessionId))
+
+  (relation :event-planning-isco-3332/taskMeasuredByProbe
+    (:from :event-planning-isco-3332/VenueSetupTask)
+    (:to :event-planning-isco-3332/PhysicalAiMeasurement)
+    (:foreign-key :event-planning-isco-3332/taskId))
+
+  (relation :event-planning-isco-3332/decisionArchivedInRecord
+    (:from :event-planning-isco-3332/GovernorDecision)
+    (:to :event-planning-isco-3332/PracticeRecord)
+    (:foreign-key :event-planning-isco-3332/decisionId))
+
+  (action :event-planning-isco-3332/initiate-planning-session
+    (:target :event-planning-isco-3332/EventPlanningSession)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new EventPlanningSession and transitions it into the intake phase of the state graph."))
+
+  (action :event-planning-isco-3332/assign-venue-setup-task
+    (:target :event-planning-isco-3332/VenueSetupTask)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new VenueSetupTask linked to the current session and dispatches it to the venue-setup robot."))
+
+  (action :event-planning-isco-3332/record-governor-decision
+    (:target :event-planning-isco-3332/GovernorDecision)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Appends an immutable audit-ledger entry recording the EventPlanningGovernor's outcome for a session."))
+
+  (action :event-planning-isco-3332/run-physics-probe
+    (:target :event-planning-isco-3332/PhysicalAiMeasurement)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Executes physics.edn on kotoba.robotics.process and records the probe measurement result."))
+
+  (action :event-planning-isco-3332/archive-practice-record
+    (:target :event-planning-isco-3332/PracticeRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Moves a PracticeRecord into the archived state, preserving it in the independent planning ledger."))
+
+)
