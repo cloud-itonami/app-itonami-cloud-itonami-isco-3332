@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-333-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsco3332",
+  "ontologySha256": "18ba8b889ef5b39807098240b26ccea7d74f8c39a0e05916e8c01384caee3db1",
+  "ontologyMetadataSha256": "0c19313fd03200e9964b0a81c1615152436ecdc2613cbd7b2625784b318cf967",
+  "sdkTreeSha256": "fad904d745e7e759ad168ba260387062a8c5f3ed666d4d53529bc995fa118f4d",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "e66e134b222dbb88f8efa228453c38f33e325b4d2a7ec993c2159a793a00973d"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "feb0afa4e7b09d127b4a35f7c373916eaee99eb9e44f3c3ce693afd6969114a1"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "5029325c167d8ecf954e70eaa038a2d42ff6f883a62bc9dd79c59afdbeffbbe7"
+    },
+    {
+      "path": "sdk/ontology/actions/archivePracticeRecord.ts",
+      "sha256": "4433bd3644f10e67e5e551aed2022817cbe3fa3b8226e14416191fdfc682b94a"
+    },
+    {
+      "path": "sdk/ontology/actions/assignVenueSetupTask.ts",
+      "sha256": "05ea391a6694dacf88781d7e747c9cf4b02267783a8916709560d0c49ebe63e3"
+    },
+    {
+      "path": "sdk/ontology/actions/initiatePlanningSession.ts",
+      "sha256": "2745c1a50d4bc9a94cf687757931241dec1e9e4d86b922886303502c6b26dc59"
+    },
+    {
+      "path": "sdk/ontology/actions/recordGovernorDecision.ts",
+      "sha256": "2e234062200a35233f98a02c38f34da2096638cedc5b870282ad3878332adc9c"
+    },
+    {
+      "path": "sdk/ontology/actions/runPhysicsProbe.ts",
+      "sha256": "59979c755931dec72a099da22d4d6b63c7382192665d8869a900166cf0163a61"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "1ad8b206f1fc1872505b8df85c37d676b955cd2d9c4caef52eb35e08ffaed015"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "eda969e47c5c048dcb2deb5e56d86df13f6b7fd230b65743d562d3b12fd0c565"
+    },
+    {
+      "path": "sdk/ontology/objects/EventAdvisorRecommendation.ts",
+      "sha256": "bf7cd2b8d852aacfb9cc91c27edf9493a67cc30798f7a1f0fdd13b098eee8e67"
+    },
+    {
+      "path": "sdk/ontology/objects/EventPlanningSession.ts",
+      "sha256": "6f3f8f8e679f0ee0bb39edca44194d17e685a2506c95d7a235627709269edd6b"
+    },
+    {
+      "path": "sdk/ontology/objects/GovernorDecision.ts",
+      "sha256": "69365116f29ea01045f835311026e848cc77f40e50944195e3e3c74cec5272a2"
+    },
+    {
+      "path": "sdk/ontology/objects/PhysicalAiMeasurement.ts",
+      "sha256": "c51e915c6729a40e88d5c164a1040c5578e68503c560fb11fa0d6eed7bf7ed9b"
+    },
+    {
+      "path": "sdk/ontology/objects/PracticeRecord.ts",
+      "sha256": "e4048dab83db9310c0c70e7873d795a03934c6f07d4692c05f3c718cc7ef7e64"
+    },
+    {
+      "path": "sdk/ontology/objects/VenueSetupTask.ts",
+      "sha256": "5b30d15cfce0eb44a3920323cc4740691618f9bd092f15dd765acbf8604ed01c"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
